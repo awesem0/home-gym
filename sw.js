@@ -1,8 +1,8 @@
 /* OSIMO Home Strength service worker: offline cache + reminder checks */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "home-strength-" + VERSION;
 const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.json",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/badge-96.png", "icons/badge-72.png",
   "img/bridge.webp", "img/thrust.webp", "img/rdl.webp", "img/squat.webp", "img/lunge.webp", "img/press.webp",
   "img/row.webp", "img/birddog.webp", "img/deadbug.webp", "img/carry.webp"];
 const STATE = "home-strength-state";
@@ -54,7 +54,7 @@ async function checkReminders() {
   ];
   for (const r of list) {
     if (r.on && r.time && hm >= r.time && fired[r.key] !== today) {
-      await self.registration.showNotification(r.title, { body: r.body, icon: "icons/icon-192.png", badge: "icons/maskable-192.png", tag: "hs-" + r.key, vibrate: [200, 100, 200], data: { url: "./" } });
+      await self.registration.showNotification(r.title, { body: r.body, icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "hs-" + r.key, vibrate: [200, 100, 200], data: { url: "./" } });
       fired[r.key] = today; changed = true;
     }
   }

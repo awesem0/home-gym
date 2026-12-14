@@ -52,8 +52,8 @@ async function ping(title, body, tag) {
   chime(); buzz([250, 120, 250, 120, 400]); toast(title + ": " + body, 4000);
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   if (document.visibilityState === "visible" && tag !== "test") return;
-  try { const reg = await navigator.serviceWorker.ready; reg.showNotification(title, { body, tag: "hs-" + (tag || "ping"), icon: "icons/icon-192.png", badge: "icons/maskable-192.png", vibrate: [200, 100, 200], renotify: true }); }
-  catch (e) { try { new Notification(title, { body, icon: "icons/icon-192.png" }); } catch (e2) {} }
+  try { const reg = await navigator.serviceWorker.ready; reg.showNotification(title, { body, tag: "hs-" + (tag || "ping"), icon: "icons/icon-192.png", badge: "icons/badge-96.png", vibrate: [200, 100, 200], renotify: true }); }
+  catch (e) { try { new Notification(title, { body, icon: "icons/icon-192.png", badge: "icons/badge-96.png" }); } catch (e2) {} }
 }
 
 // ---------- service worker + reminders ----------
